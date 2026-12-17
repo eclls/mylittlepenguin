@@ -3760,7 +3760,29 @@ function registerServiceWorker() {
   // file:// (test local par double-clic) ne supporte pas les SW : on évite l'erreur.
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').then((reg) => {
+      try { reg.update(); } catch (e) {}
+      // Nouveau SW en attente → l'activer tout de suite (PWA iOS sinon reste coincée).
+      if (reg.waiting) {
+        try { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
+      }
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            try { nw.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
+          }
+        });
+      });
+    }).catch(() => {});
+  });
+  // Quand le nouveau SW prend le contrôle → un seul reload pour charger Wrapped, etc.
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    try { location.reload(); } catch (e) {}
   });
 }
 

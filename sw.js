@@ -3,8 +3,8 @@
  * quand le réseau est capricieux, typiquement en raccourci écran d'accueil iOS).
  *
  * Stratégies :
- *  - Navigation (HTML)            : cache d'abord, mise à jour réseau en fond
- *                                   (repli réseau si le cache est vide).
+ *  - Navigation (HTML)            : réseau d'abord, cache en secours (évite
+ *                                   une PWA coincée sur une vieille version).
  *  - Assets statiques même origine: stale-while-revalidate.
  *  - CDN (jsDelivr, Google Fonts) : stale-while-revalidate.
  *  - Supabase (API/Storage)       : réseau uniquement (jamais en cache).
@@ -39,6 +39,12 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+self.addEventListener('message', (event) => {
+  if (event && event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 function isMapTile(url) {
   return /tile\.openstreetmap\.org/.test(url) || /api\.maptiler\.com/.test(url);
 }
@@ -60,24 +66,21 @@ self.addEventListener('fetch', (event) => {
     return; // laisse le navigateur faire (réseau direct)
   }
 
-  // Navigation : cache d'abord (ouverture iOS instantanée), réseau en fond.
+  // Navigation : réseau d'abord (PWA à jour), cache seulement si offline.
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       const box = await caches.open(CACHE_VERSION);
-      const cached = (await box.match(req)) || (await box.match('./index.html'));
-      const network = fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_VERSION).then((c) => {
-              c.put('./index.html', copy.clone()).catch(() => {});
-              c.put(req, copy).catch(() => {});
-            }).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) {
+          const copy = res.clone();
+          box.put('./index.html', copy.clone()).catch(() => {});
+          box.put(req, copy).catch(() => {});
+        }
+        return res;
+      } catch (_) {
+        return (await box.match(req)) || (await box.match('./index.html')) || Response.error();
+      }
     })());
     return;
   }
