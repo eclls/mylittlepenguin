@@ -616,8 +616,61 @@ body.bg-quiet .pg-shine,
 .mem-card.hidden-face .mem-card-back{display:flex}
 
 /* ══ TOAST ══ */
-.toast{position:fixed;bottom:94px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(26,58,92,.96);color:#fff;padding:11px 20px;border-radius:99px;font-size:.86rem;font-weight:700;opacity:0;pointer-events:none;z-index:300;transition:all .3s cubic-bezier(.34,1.56,.64,1);border:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.toast{position:fixed;bottom:94px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(26,58,92,.96);color:#fff;padding:11px 20px;border-radius:99px;font-size:.86rem;font-weight:700;opacity:0;pointer-events:none;z-index:500;transition:all .3s cubic-bezier(.34,1.56,.64,1);border:1px solid rgba(255,255,255,.1);white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ══ BANQUISE WRAPPED ══ */
+#wrapped-overlay{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;background:#050b14;color:#fff;opacity:0;pointer-events:none;transition:opacity .45s ease}
+#wrapped-overlay.open{opacity:1;pointer-events:all}
+.wr-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.wr-aurora{position:absolute;inset:-20% -10%;background:
+  radial-gradient(ellipse 70% 45% at 50% 0%,rgba(78,205,196,.32) 0%,transparent 62%),
+  radial-gradient(ellipse 50% 40% at 90% 20%,rgba(168,85,247,.22) 0%,transparent 55%),
+  radial-gradient(ellipse 45% 35% at 10% 30%,rgba(251,191,36,.12) 0%,transparent 50%),
+  linear-gradient(180deg,#050b14 0%,#0a1628 42%,#0d2240 78%,#071526 100%);
+  animation:wr-aurora-shift 14s ease-in-out infinite alternate}
+.wr-stars{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 1px),radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1px);background-size:140px 140px,70px 70px;background-position:0 0,35px 35px;opacity:.4;animation:wr-twinkle 5s ease-in-out infinite}
+.wr-ice{position:absolute;left:50%;bottom:-8%;width:140%;height:28%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0%,rgba(126,196,230,.55) 0%,rgba(10,46,82,.9) 55%,transparent 78%);filter:blur(1px)}
+@keyframes wr-aurora-shift{from{transform:translateY(0) scale(1)}to{transform:translateY(-2%) scale(1.04)}}
+@keyframes wr-twinkle{0%,100%{opacity:.32}50%{opacity:.5}}
+@keyframes wr-in{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes wr-pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes wr-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.wr-top{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 8px;gap:10px}
+.wr-badge{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(251,191,36,.95);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);padding:6px 10px;border-radius:999px}
+.wr-close,.wr-share{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wr-share{width:auto;padding:0 14px;border-radius:999px;gap:6px;font-size:.78rem;font-weight:800;color:var(--teal)}
+.wr-progress{display:flex;gap:4px;flex:1;max-width:220px;margin:0 auto}
+.wr-pip{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.wr-pip.on{background:rgba(255,255,255,.35)}
+.wr-pip.on>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--teal),var(--glacier));border-radius:99px}
+.wr-stage{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 22px 12px;text-align:center;min-height:0;overflow:hidden}
+.wr-slide{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:12px;animation:wr-in .55s cubic-bezier(.22,1,.36,1);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+.wr-kicker{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(127,240,221,.85)}
+.wr-emoji{font-size:3.2rem;line-height:1;animation:wr-float 3.6s ease-in-out infinite}
+.wr-peng{animation:wr-float 3.6s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+.wr-peng .peng-svg{--peng-w:150px}
+.wr-big{font-family:var(--fd);font-weight:700;font-size:clamp(3.4rem,16vw,5.4rem);line-height:.95;background:linear-gradient(135deg,#fff 10%,var(--teal) 55%,var(--glacier));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:wr-pop .55s cubic-bezier(.34,1.4,.64,1)}
+.wr-title{font-family:var(--fd);font-size:clamp(1.45rem,5.5vw,1.9rem);font-weight:700;line-height:1.2;color:#fff;max-width:20ch}
+.wr-body{font-size:.95rem;font-weight:600;line-height:1.55;color:rgba(184,224,247,.9);max-width:32ch}
+.wr-sub{font-size:.8rem;font-weight:700;color:rgba(255,191,105,.92);max-width:34ch;line-height:1.45;padding:0 4px 6px}
+.wr-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:360px}
+.wr-chip{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:.82rem;font-weight:800;color:#fff}
+.wr-chip span{color:var(--teal)}
+.wr-photo{width:min(72vw,280px);aspect-ratio:1;border-radius:22px;overflow:hidden;border:2px solid rgba(127,240,221,.35);box-shadow:0 18px 40px rgba(0,0,0,.4);background:rgba(255,255,255,.06)}
+.wr-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.wr-nav{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.wr-nav button{min-width:108px;padding:13px 16px;border-radius:999px;font-weight:800;font-size:.88rem;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff}
+.wr-nav .wr-next{background:linear-gradient(135deg,#1a4a8a,var(--teal));border-color:transparent}
+.wr-nav .wr-prev[disabled]{opacity:.35}
+.wr-hit{position:absolute;inset:70px 0 90px 0;z-index:3;display:flex;justify-content:space-between;pointer-events:none}
+.wr-hit-l,.wr-hit-r{width:28%;height:100%;pointer-events:auto}
+.wr-loading{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.wr-loading .ld-track{width:140px}
+body.wrapped-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  .wr-aurora,.wr-stars,.wr-emoji,.wr-peng,.wr-big,.wr-slide{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -992,6 +1045,7 @@ body.bg-quiet .pg-shine,
           </div>
         </div>
       </div>
+      <div class="psec hidden" id="wrapped-btn-wrap"><button class="logout-btn" id="wrapped-btn" style="color:#ffd78a;border-color:rgba(251,191,36,.45);background:linear-gradient(135deg,rgba(251,191,36,.14),rgba(78,205,196,.12))"><span>✨</span> Banquise Wrapped 2026</button></div>
       <div class="psec"><button class="logout-btn" id="share-btn" style="color:#7ff0dd;border-color:rgba(78,205,196,.35);background:rgba(78,205,196,.08)"><span>📤</span> Partager ma banquise</button></div>
       <div class="psec"><button class="logout-btn" id="questions-btn" style="color:#c9b8ff;border-color:rgba(139,120,255,.35);background:rgba(139,120,255,.08)"><span>💬</span> Questions &amp; suggestions<span class="q-btn-badge hidden" id="q-btn-badge"></span></button></div>
       <div class="psec"><button class="logout-btn" id="repeuple-btn" style="color:#7ff0dd;border-color:rgba(78,205,196,.35);background:rgba(78,205,196,.08)"><span>🐧</span> Repeupler la banquise</button></div>
@@ -1031,7 +1085,9 @@ body.bg-quiet .pg-shine,
         <textarea class="q-textarea horn-body" id="horn-body" rows="10" maxlength="2500" placeholder="Le message…"></textarea>
         <div class="q-actions">
           <button type="button" class="q-abtn save" onclick="fillHornTemplate()">📝 Modèle d’actu</button>
+          <button type="button" class="q-abtn save" onclick="fillHornWrappedTemplate()" style="border-color:rgba(251,191,36,.4);color:#ffd78a">✨ Modèle Wrapped</button>
           <button type="button" class="q-abtn pub" onclick="sendHornAnnouncement()">Souffler dans la corne</button>
+          <button type="button" class="q-abtn pub" onclick="launchWrappedColony()" style="background:linear-gradient(135deg,#1a4a8a,#b45309);border:none">🚀 Lancer Wrapped + push</button>
         </div>
         <div class="horn-sent" id="horn-sent-list"></div>
       </div>
@@ -1306,6 +1362,39 @@ body.bg-quiet .pg-shine,
       <button type="button" class="mca" onclick="shareStreakCard()">📤 Partager ma banquise</button>
       <button type="button" class="mcn" style="width:100%" onclick="closeMilestone()">Continuer 🐧</button>
     </div>
+  </div>
+</div>
+
+<div class="mo hidden" id="wrapped-prompt-modal" onclick="if(event.target===this)dismissWrappedPrompt(false)">
+  <div class="mc-card" onclick="event.stopPropagation()" style="max-width:min(340px,94vw)">
+    <div style="font-size:3rem;line-height:1">✨</div>
+    <h3>Ton Wrapped t’attend</h3>
+    <p>La banquise a compilé ton année — jours, chutes, expéditions, flex. Une story rien qu’à toi.</p>
+    <div class="mb" style="flex-direction:column;width:100%">
+      <button type="button" class="mca" onclick="dismissWrappedPrompt(true)">Voir mon Wrapped 🐧</button>
+      <button type="button" class="mcn" style="width:100%" onclick="dismissWrappedPrompt(false)">Plus tard</button>
+    </div>
+  </div>
+</div>
+
+<div id="wrapped-overlay" aria-hidden="true">
+  <div class="wr-bg" aria-hidden="true"><div class="wr-aurora"></div><div class="wr-stars"></div><div class="wr-ice"></div></div>
+  <div class="wr-top">
+    <button type="button" class="wr-close" id="wr-close" aria-label="Fermer">✕</button>
+    <div class="wr-progress" id="wr-progress" aria-hidden="true"></div>
+    <button type="button" class="wr-share" id="wr-share" aria-label="Partager cette slide">📤 Story</button>
+  </div>
+  <div class="wr-loading hidden" id="wr-loading">
+    <div class="peng-svg" id="wr-load-peng" style="--peng-w:110px"></div>
+    <div class="wr-kicker">Polarisation des souvenirs…</div>
+    <div class="ld-track"><div class="ld-fill" style="animation-duration:1.4s"></div></div>
+  </div>
+  <div class="wr-hit" id="wr-hit" aria-hidden="true"><div class="wr-hit-l" id="wr-hit-l"></div><div class="wr-hit-r" id="wr-hit-r"></div></div>
+  <div class="wr-stage" id="wr-stage"></div>
+  <div class="wr-nav">
+    <button type="button" class="wr-prev" id="wr-prev">← Préc.</button>
+    <span class="wr-badge" id="wr-preview-badge">Preview admin</span>
+    <button type="button" class="wr-next" id="wr-next">Suiv. →</button>
   </div>
 </div>
 
@@ -2613,6 +2702,826 @@ async function confirmShareCard(){
 }
 window.confirmShareCard = confirmShareCard;
 
+// ════════════════════════════════════════════════
+//  BANQUISE WRAPPED 2026
+// ════════════════════════════════════════════════
+const WRAPPED_YEAR = 2026;
+/** true = Wrapped visible pour toute la colonie. */
+const WRAPPED_PUBLIC = true;
+/** Secret webhook push (même valeur que WEBHOOK_SECRET côté Edge Function / CLE VAPID). */
+const PUSH_HOOK_SECRET = 'pingu-secret-1708';
+const WRAPPED_PROMPT_KEY = () => 'mlp_wrapped_' + WRAPPED_YEAR + '_prompt';
+const WRAPPED_HORN_TITLE = 'La banquise a ouvert les archives ✨';
+const WRAPPED_HORN_BODY =
+`Hello mon petit explorateur,
+
+La glace a tout noté. Les jours tenus, les chutes, les retours, les expéditions un peu trop chaudes… bref : ton Banquise Wrapped 2026 est prêt.
+
+File dans Profil → « Banquise Wrapped 2026 ». Regarde. Flex. Partage la slide qui te flatte — ou celle qui t’expose. On ne juge pas… on screenshot.
+
+On se retrouve en 2027… pour recommencer à fondre ensemble.
+
+La bise polaire
+— La gardienne de la banquise`;
+const WRAPPED_PUSH_TITLE = 'Banquise Wrapped 2026 ✨';
+const WRAPPED_PUSH_BODY = 'Ton épopée polaire est prête. Viens voir ce que la glace a retenu de toi…';
+const WRAPPED_MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const WRAPPED_DAYS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const WRAPPED_GAMES = [
+  { id:'fishing', label:'Pêche', emoji:'🎣' },
+  { id:'maze', label:'Labyrinthe', emoji:'🧊' },
+  { id:'memory', label:'Mémoire', emoji:'🧠' },
+  { id:'glide', label:'Iceberg run', emoji:'⛷️' }
+];
+const WRAPPED_ANIMALS = { mouette:'🐦', pingouin:'🐧', orque:'🐋', requin:'🦈', iceberg:'🧊' };
+
+let WRAPPED = { slides: [], idx: 0, data: null, sharing: false };
+
+function canSeeWrapped(){
+  return !!(WRAPPED_PUBLIC || isQAdmin());
+}
+function refreshWrappedEntry(){
+  const wrap = document.getElementById('wrapped-btn-wrap');
+  if (wrap) wrap.classList.toggle('hidden', !canSeeWrapped());
+  const badge = document.getElementById('wr-preview-badge');
+  if (badge) badge.classList.toggle('hidden', !!WRAPPED_PUBLIC);
+}
+
+function wrEsc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function wrInYear(iso){
+  if (!iso) return false;
+  const t = String(iso).slice(0, 10);
+  return t >= (WRAPPED_YEAR + '-01-01') && t <= (WRAPPED_YEAR + '-12-31');
+}
+function wrPlural(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
+
+async function collectWrappedData(){
+  const uid = myId();
+  let exps = Array.isArray(explorationExps) ? explorationExps.slice() : [];
+  if ((!exps || !exps.length) && SB && uid) {
+    try { exps = await fetchExpeditionMeta(uid); } catch (e) { exps = []; }
+  }
+  if (!exps.length) {
+    try { exps = JSON.parse(localStorage.getItem('mlp_exps') || '[]'); } catch (e) { exps = []; }
+  }
+  const yearExps = (exps || []).filter(e => wrInYear(e.exp_date || e.date))
+    .map(e => ({ ...e, _d: String(e.exp_date || e.date).slice(0, 10) }))
+    .sort((a, b) => a._d.localeCompare(b._d));
+
+  const monthCounts = Array(12).fill(0);
+  const weekdayCounts = Array(7).fill(0);
+  let withPhoto = 0, withGeo = 0, longestNote = null, photoPick = null;
+  yearExps.forEach(e => {
+    const dt = new Date(e._d + 'T12:00:00');
+    if (!isNaN(dt.getTime())) {
+      monthCounts[dt.getMonth()]++;
+      weekdayCounts[dt.getDay()]++;
+    }
+    const photo = e.photo_url || e.photoUrl || e.photo;
+    if (photo) {
+      withPhoto++;
+      if (!photoPick) photoPick = e;
+    }
+    if (e.geo_lat != null || e.geo_label) withGeo++;
+    const note = (e.note || '').trim();
+    if (note && (!longestNote || note.length > longestNote.note.length)) longestNote = { note, title: e.title || '', date: e._d };
+  });
+  if (photoPick && SB && uid && !(photoPick.photo_url && String(photoPick.photo_url).indexOf('http') === 0)) {
+    try { await attachExpeditionPhotos([photoPick]); } catch (e) {}
+  }
+  let bestMonth = null, bestMonthN = 0;
+  monthCounts.forEach((n, i) => { if (n > bestMonthN) { bestMonthN = n; bestMonth = i; } });
+  let bestWeekday = null, bestWeekdayN = 0;
+  weekdayCounts.forEach((n, i) => { if (n > bestWeekdayN) { bestWeekdayN = n; bestWeekday = i; } });
+
+  const dates = [];
+  const seen = new Set();
+  yearExps.forEach(e => { if (e._d && !seen.has(e._d)) { seen.add(e._d); dates.push(e._d); } });
+  const gaps = [];
+  for (let i = 1; i < dates.length; i++) {
+    const g = daysBetween(dates[i - 1], dates[i]);
+    if (g > 0) gaps.push(g);
+  }
+  const gapBest = gaps.length ? Math.max.apply(null, gaps) : null;
+  const gapWorst = gaps.length ? Math.min.apply(null, gaps) : null;
+
+  let msgs = [];
+  if (SB && uid) {
+    try {
+      const { data } = await SB.from('messages')
+        .select('id,from_id,to_id,text,animal,created_at')
+        .or(`from_id.eq.${uid},to_id.eq.${uid}`)
+        .gte('created_at', WRAPPED_YEAR + '-01-01T00:00:00')
+        .lte('created_at', WRAPPED_YEAR + '-12-31T23:59:59')
+        .order('created_at', { ascending: false })
+        .limit(800);
+      msgs = data || [];
+    } catch (e) { msgs = []; }
+  }
+  const giftsSent = {}, giftsRecv = {};
+  let sent = 0, recv = 0, killAlerts = 0;
+  msgs.forEach(m => {
+    const mine = m.from_id === uid;
+    if (mine) sent++; else recv++;
+    if (m.animal) {
+      const bag = mine ? giftsSent : giftsRecv;
+      bag[m.animal] = (bag[m.animal] || 0) + 1;
+    }
+    if (m.text && /tuer sa banquise/i.test(m.text)) killAlerts++;
+  });
+  function topAnimal(bag){
+    let best = null, n = 0;
+    Object.keys(bag).forEach(k => { if (bag[k] > n) { n = bag[k]; best = k; } });
+    return best ? { id: best, n, emoji: WRAPPED_ANIMALS[best] || '🎁' } : null;
+  }
+
+  let friendCount = 0, friendsInYear = 0;
+  if (SB && uid) {
+    try {
+      let r = await SB.from('friendships').select('id,status,created_at').or(`user_a.eq.${uid},user_b.eq.${uid}`).eq('status', 'accepted');
+      if (r.error) r = await SB.from('friendships').select('id,status').or(`user_a.eq.${uid},user_b.eq.${uid}`).eq('status', 'accepted');
+      const rows = r.data || [];
+      friendCount = rows.length;
+      friendsInYear = rows.filter(f => wrInYear(f.created_at)).length;
+    } catch (e) {}
+  }
+
+  const d = calcD();
+  const animals = bd(d);
+  const grade = lvl(d);
+  const scores = Object.assign({ fishing:0, maze:0, memory:0, glide:0 }, BEST_SCORES || {});
+  let topGame = null;
+  WRAPPED_GAMES.forEach(g => {
+    const sc = scores[g.id] || 0;
+    if (!topGame || sc > topGame.score) topGame = { ...g, score: sc };
+  });
+  if (topGame && topGame.score <= 0) topGame = null;
+
+  let accountDays = 0;
+  if (P && P.start_date) {
+    const a = new Date(P.start_date); a.setHours(0,0,0,0);
+    const y0 = new Date(WRAPPED_YEAR, 0, 1);
+    const y1 = new Date(WRAPPED_YEAR, 11, 31);
+    const from = a > y0 ? a : y0;
+    const now = new Date(); now.setHours(0,0,0,0);
+    const to = now < y1 ? now : y1;
+    accountDays = Math.max(0, Math.floor((to - from) / 86400000) + 1);
+  }
+
+  return {
+    year: WRAPPED_YEAR,
+    pseudo: (P && P.pseudo) || 'banquise',
+    days: d,
+    animals,
+    grade,
+    kills: (P && P.kills) || 0,
+    gear: (P && P.gear) || [],
+    expCount: yearExps.length,
+    firstExp: yearExps[0] || null,
+    lastExp: yearExps.length ? yearExps[yearExps.length - 1] : null,
+    bestMonth, bestMonthN,
+    bestWeekday, bestWeekdayN,
+    withPhoto, withGeo,
+    gapBest, gapWorst,
+    longestNote,
+    photoPick,
+    friendCount, friendsInYear,
+    msgsSent: sent, msgsRecv: recv,
+    topGiftSent: topAnimal(giftsSent),
+    topGiftRecv: topAnimal(giftsRecv),
+    killAlerts,
+    topGame, scores,
+    glacons: (P && P.glacons) || 0,
+    accountDays
+  };
+}
+
+function buildWrappedSlides(data){
+  const y = data.year;
+  const slides = [];
+  const a = data.animals || { m:0, p:0, o:0, r:0 };
+
+  slides.push({
+    id: 'open',
+    kicker: 'Banquise Wrapped ' + y,
+    emoji: null,
+    showPeng: true,
+    big: String(y),
+    title: '@' + data.pseudo + ', ton épopée polaire',
+    body: 'Une année à tenir bon, à flexer, à craquer… et à repeupler. Prépare-toi : la banquise a tout vu.',
+    sub: 'Tap pour avancer · chaque slide est partageable en story',
+    shareTitle: 'Mon Banquise Wrapped ' + y,
+    shareText: 'Mon Banquise Wrapped ' + y + ' 🐧 #MyLittlePenguin'
+  });
+
+  slides.push({
+    id: 'streak',
+    kicker: 'La tenue',
+    emoji: data.grade.i || '🏔️',
+    big: String(data.days),
+    title: data.days === 1 ? 'jour sans chasse' : 'jours sans chasse',
+    body: 'Grade actuel : ' + (data.grade.i || '') + ' ' + (data.grade.n || '') + '. Le Grand Froid te regarde… et il est un peu chaud, disons.',
+    sub: data.accountDays ? ('Présence sur la banquise en ' + y + ' : ~' + data.accountDays + ' jours') : null,
+    shareTitle: data.days + ' jours sans chasse',
+    shareText: data.days + ' jours sans chasse sur My Little Penguin 🐧 #' + y
+  });
+
+  slides.push({
+    id: 'flock',
+    kicker: 'La colonie',
+    emoji: '🐾',
+    title: 'Ton troupeau en formation',
+    body: 'Mouettes, pingouins, orques, requins — la hiérarchie de la glace, version toi.',
+    chips: [
+      { emoji:'🐦', label:'Mouettes', value: a.m },
+      { emoji:'🐧', label:'Pingouins', value: a.p },
+      { emoji:'🐋', label:'Orques', value: a.o },
+      { emoji:'🦈', label:'Requins', value: a.r }
+    ],
+    shareTitle: 'Ma colonie ' + y,
+    shareText: 'Ma colonie : ' + a.m + '🐦 ' + a.p + '🐧 ' + a.o + '🐋 ' + a.r + '🦈 #MyLittlePenguin'
+  });
+
+  const killLine = data.kills === 0
+    ? 'Zéro kill. Sainteté polaire… ou talent pour cacher les cadavres sous la banquise.'
+    : (data.kills === 1
+      ? 'Une seule chute. Dramatique, mémorable, presque romantique.'
+      : data.kills + ' fois que la colonie a goûté à ta faiblesse. Et à chaque fois, tu es revenu·e. Légendaire — et un peu coquin.');
+  slides.push({
+    id: 'kills',
+    kicker: 'Les chutes',
+    emoji: '☠️',
+    big: String(data.kills),
+    title: data.kills === 1 ? 'banquise tombée' : 'banquises tombées',
+    body: killLine,
+    sub: 'Compteur à vie — la banquise n’oublie rien.',
+    shareTitle: data.kills + ' kills banquise',
+    shareText: 'Banquise Wrapped : ' + data.kills + ' kill' + (data.kills > 1 ? 's' : '') + ' ☠️ #MyLittlePenguin'
+  });
+
+  if (data.expCount > 0) {
+    let expBody = '';
+    if (data.bestMonth != null) {
+      expBody = 'Ton mois le plus chaud : ' + WRAPPED_MONTHS[data.bestMonth] + '.';
+      if (data.bestWeekday != null && data.bestWeekdayN > 0) {
+        expBody += ' Jour fétiche : ' + WRAPPED_DAYS[data.bestWeekday] + '.';
+      }
+    } else if (data.bestWeekday != null && data.bestWeekdayN > 0) {
+      expBody = 'Jour fétiche : ' + WRAPPED_DAYS[data.bestWeekday] + '.';
+    } else {
+      expBody = 'La frise a des choses à raconter.';
+    }
+    slides.push({
+      id: 'exps',
+      kicker: 'Les expéditions',
+      emoji: '🗺️',
+      big: String(data.expCount),
+      title: data.expCount === 1 ? 'expédition en ' + y : 'expéditions en ' + y,
+      body: expBody,
+      sub: data.firstExp ? ('Première : ' + data.firstExp._d + (data.lastExp && data.lastExp._d !== data.firstExp._d ? ' · Dernière : ' + data.lastExp._d : '')) : null,
+      shareTitle: data.expCount + ' expéditions en ' + y,
+      shareText: data.expCount + ' expéditions en ' + y + ' sur ma banquise 🗺️ #MyLittlePenguin'
+    });
+
+    if (data.gapBest != null) {
+      slides.push({
+        id: 'patience',
+        kicker: 'Patience polaire',
+        emoji: '⏳',
+        big: String(data.gapBest),
+        title: 'jours d’écart max',
+        body: data.gapWorst != null
+          ? ('Écart min : ' + data.gapWorst + ' j. Le silence entre deux aveux.')
+          : 'Le silence entre deux aveux.',
+        shareTitle: 'Écart max ' + data.gapBest + ' j',
+        shareText: 'Patience polaire : écart max ' + data.gapBest + ' j entre mes expéditions ⏳ #MyLittlePenguin'
+      });
+    }
+
+    const photoUrl = data.photoPick && (data.photoPick.photo_url || data.photoPick.photoUrl || data.photoPick.photo);
+    if (photoUrl || data.longestNote || data.withGeo) {
+      slides.push({
+        id: 'souvenir',
+        kicker: 'Souvenirs glacés',
+        emoji: photoUrl ? null : '📸',
+        photo: photoUrl || null,
+        title: data.photoPick && data.photoPick.title ? data.photoPick.title : 'Un cliché digne du Grand Sud',
+        body: data.longestNote
+          ? ('Note la plus longue : « ' + data.longestNote.note.slice(0, 120) + (data.longestNote.note.length > 120 ? '…' : '') + ' »')
+          : (data.withPhoto ? (wrPlural(data.withPhoto, 'photo', 'photos') + ' pour immortaliser le chaos.') : 'Des lieux, des dates, zéro alibi.'),
+        sub: (data.withGeo ? wrPlural(data.withGeo, 'repère', 'repères') + ' sur la carte' : null),
+        shareTitle: 'Souvenir banquise ' + y,
+        shareText: 'Souvenir de ma banquise ' + y + ' 📸 #MyLittlePenguin'
+      });
+    }
+  } else {
+    slides.push({
+      id: 'exps-empty',
+      kicker: 'Les expéditions',
+      emoji: '🕵️',
+      title: 'Aucune expédition datée en ' + y,
+      body: 'Soit tu as vécu hors-carte, soit la frise attend encore ton premier aveu. L’Antarctique est patient… toi aussi ?',
+      shareTitle: 'Banquise mystère ' + y,
+      shareText: 'Ma banquise ' + y + ' reste mystérieuse 🕵️ #MyLittlePenguin'
+    });
+  }
+
+  const giftSent = data.topGiftSent;
+  const giftRecv = data.topGiftRecv;
+  slides.push({
+    id: 'social',
+    kicker: 'La colonie sociale',
+    emoji: '💌',
+    title: friendCountLine(data),
+    body: buildSocialBody(data, giftSent, giftRecv),
+    chips: [
+      { emoji:'✉️', label:'Envoyés', value: data.msgsSent },
+      { emoji:'📥', label:'Reçus', value: data.msgsRecv },
+      giftSent ? { emoji: giftSent.emoji, label:'Cadeau star', value: giftSent.n } : null,
+      data.killAlerts ? { emoji:'☠️', label:'Alertes kill', value: data.killAlerts } : null
+    ].filter(Boolean),
+    shareTitle: 'Ma colonie sociale ' + y,
+    shareText: 'Wrapped social : ' + data.friendCount + ' ami·es · ' + data.msgsSent + ' messages 💌 #MyLittlePenguin'
+  });
+
+  slides.push({
+    id: 'games',
+    kicker: 'Arena polaire',
+    emoji: data.topGame ? data.topGame.emoji : '🧊',
+    big: data.topGame ? String(data.topGame.score) : String(data.glacons || 0),
+    title: data.topGame ? ('record · ' + data.topGame.label) : 'glaçons en stock',
+    body: data.topGame
+      ? ('Ton jeu fétiche te trahit : tu reviens encore et encore. Glaçons : ' + (data.glacons || 0) + '. Addiction ? On dit « entraînement ».')
+      : ('Les mini-jeux t’attendent sur la banquise. Pour l’instant, le scoreboard frissonne de froid… et d’envie.'),
+    chips: WRAPPED_GAMES.map(g => ({ emoji: g.emoji, label: g.label, value: data.scores[g.id] || 0 })),
+    shareTitle: data.topGame ? (data.topGame.label + ' · ' + data.topGame.score) : ('Glaçons · ' + (data.glacons || 0)),
+    shareText: 'Arena banquise ' + y + ' 🧊 #MyLittlePenguin'
+  });
+
+  const verdict = wrappedDaysVerdict(data.days);
+  slides.push({
+    id: 'close',
+    kicker: 'Fin de transmission',
+    showPeng: false,
+    emoji: '🐧',
+    big: String(data.days),
+    title: verdict.title,
+    body: verdict.body,
+    sub: 'Envoie ça à tes amis — qu’ils tremblent, ou qu’ils te rejoignent 🐧\nOn se retrouve en 2027… pour recommencer à fondre ensemble.',
+    shareTitle: 'Banquise Wrapped ' + y,
+    shareText: 'Mon Banquise Wrapped ' + y + ' : ' + data.days + ' jours sans chasse 🐧❄️ Viens voir la tienne #MyLittlePenguin #' + y
+  });
+
+  return slides;
+}
+
+/** Phrase de clôture selon la tenue (jours sans chasse). */
+function wrappedDaysVerdict(days){
+  const d = Math.max(0, days | 0);
+  if (d < 10) {
+    return {
+      title: 'La banquise te regarde encore de travers',
+      body: d + ' jour' + (d === 1 ? '' : 's') + '. Fragile, vibrant, presque tendre. Le Grand Froid n’a pas dit son dernier mot.'
+    };
+  }
+  if (d < 30) {
+    return {
+      title: 'Poussin confirmé, presque dangereux',
+      body: d + ' jours. Tu tiens — et ça commence à se voir. La colonie lève un sourcil.'
+    };
+  }
+  if (d < 100) {
+    return {
+      title: 'Tu n’es plus un accident de parcours',
+      body: d + ' jours. Respectable. Un peu flippant. Exactement ce qu’il faut pour flexer.'
+    };
+  }
+  if (d < 180) {
+    return {
+      title: 'Gardien·ne assumé·e',
+      body: d + ' jours. La banquise te connaît par cœur — et elle est un peu jalouse.'
+    };
+  }
+  if (d < 365) {
+    return {
+      title: 'Légende en cours de fonte',
+      body: d + ' jours. On ne te plaint plus : on t’envie. Discrètement.'
+    };
+  }
+  if (d < 720) {
+    return {
+      title: 'Dieu du Grand Froid, presque',
+      body: d + ' jours. Les autres comptent en semaines. Toi, en époques.'
+    };
+  }
+  return {
+    title: 'Mythe vivant de la banquise',
+    body: d + ' jours. On ne wrappe plus : on archive. La colonie te doit un autel.'
+  };
+}
+
+function friendCountLine(data){
+  if (!data.friendCount) return 'Encore en loup solitaire…';
+  return wrPlural(data.friendCount, 'ami·e sur la banquise', 'ami·es sur la banquise');
+}
+function buildSocialBody(data, giftSent, giftRecv){
+  const parts = [];
+  if (data.friendsInYear) parts.push(wrPlural(data.friendsInYear, 'nouveau lien', 'nouveaux liens') + ' en ' + data.year);
+  if (giftSent) parts.push('Cadeau le plus envoyé : ' + giftSent.emoji + ' ×' + giftSent.n);
+  if (giftRecv) parts.push('Le plus reçu : ' + giftRecv.emoji + ' ×' + giftRecv.n);
+  if (!parts.length) parts.push('Des messages, des regards, peut-être un iceberg offert à minuit.');
+  return parts.join('. ') + '.';
+}
+
+function renderWrappedSlide(){
+  const stage = document.getElementById('wr-stage');
+  const prog = document.getElementById('wr-progress');
+  const prev = document.getElementById('wr-prev');
+  const next = document.getElementById('wr-next');
+  if (!stage || !WRAPPED.slides.length) return;
+  const i = WRAPPED.idx;
+  const s = WRAPPED.slides[i];
+  if (prog) {
+    prog.innerHTML = WRAPPED.slides.map((_, j) => '<div class="wr-pip' + (j <= i ? ' on' : '') + '">' + (j === i ? '<i></i>' : '') + '</div>').join('');
+  }
+  if (prev) prev.disabled = i === 0;
+  if (next) next.textContent = i >= WRAPPED.slides.length - 1 ? 'Terminer ✦' : 'Suiv. →';
+
+  let html = '<div class="wr-slide" id="wr-slide-root">';
+  html += '<div class="wr-kicker">' + wrEsc(s.kicker || '') + '</div>';
+  if (s.showPeng) {
+    html += '<div class="wr-peng" id="wr-slide-peng"></div>';
+  } else if (s.photo) {
+    html += '<div class="wr-photo"><img src="' + wrEsc(s.photo) + '" alt="Souvenir"/></div>';
+  } else if (s.emoji) {
+    html += '<div class="wr-emoji">' + s.emoji + '</div>';
+  }
+  if (s.big != null) html += '<div class="wr-big">' + wrEsc(s.big) + '</div>';
+  if (s.title) html += '<div class="wr-title">' + wrEsc(s.title) + '</div>';
+  if (s.body) html += '<div class="wr-body">' + wrEsc(s.body) + '</div>';
+  if (s.chips && s.chips.length) {
+    html += '<div class="wr-chips">' + s.chips.map(c =>
+      '<div class="wr-chip">' + (c.emoji || '') + ' ' + wrEsc(c.label) + ' <span>' + wrEsc(c.value) + '</span></div>'
+    ).join('') + '</div>';
+  }
+  if (s.sub) {
+    html += '<div class="wr-sub">' + wrEsc(s.sub).replace(/\n/g, '<br/>') + '</div>';
+  }
+  html += '</div>';
+  stage.innerHTML = html;
+  if (s.showPeng) {
+    const host = document.getElementById('wr-slide-peng');
+    if (host) host.innerHTML = '<div class="peng-svg" style="--peng-w:150px">' + penguinSVG('ice', P && P.gear, 'wrPeng' + i) + '</div>';
+  }
+}
+
+function wrappedStep(dir){
+  if (!WRAPPED.slides.length) return;
+  const next = WRAPPED.idx + dir;
+  if (next < 0) return;
+  if (next >= WRAPPED.slides.length) { closeWrapped(); return; }
+  WRAPPED.idx = next;
+  renderWrappedSlide();
+}
+
+async function openWrapped(){
+  if (!canSeeWrapped()) { toast('Wrapped bientôt pour toute la colonie ✨'); return; }
+  if (!P) { toast('Connecte-toi d\'abord 🐧'); return; }
+  const ov = document.getElementById('wrapped-overlay');
+  const load = document.getElementById('wr-loading');
+  const stage = document.getElementById('wr-stage');
+  if (!ov) return;
+  ov.classList.add('open');
+  ov.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('wrapped-open');
+  if (stage) stage.innerHTML = '';
+  if (load) {
+    load.style.display = '';
+    load.classList.remove('hidden');
+    const lp = document.getElementById('wr-load-peng');
+    if (lp) lp.innerHTML = penguinSVG('ice', P && P.gear, 'wrLoad');
+  }
+  toast('Préparation de ton Wrapped… 🐧');
+  try {
+    const data = await collectWrappedData();
+    WRAPPED.data = data;
+    WRAPPED.slides = buildWrappedSlides(data);
+    WRAPPED.idx = 0;
+    if (load) { load.classList.add('hidden'); load.style.display = ''; }
+    const toastEl = document.getElementById('toast');
+    if (toastEl) toastEl.classList.remove('show');
+    renderWrappedSlide();
+  } catch (e) {
+    if (load) { load.classList.add('hidden'); load.style.display = ''; }
+    closeWrapped();
+    toast('Impossible de charger le Wrapped ❄️');
+  }
+}
+function closeWrapped(){
+  const ov = document.getElementById('wrapped-overlay');
+  if (ov) { ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); }
+  document.body.classList.remove('wrapped-open');
+  WRAPPED.idx = 0;
+}
+window.openWrapped = openWrapped;
+window.closeWrapped = closeWrapped;
+
+function buildWrappedShareBlob(slide){
+  return (async () => {
+    const W = 1080, H = 1920, CX = W / 2;
+    const FONT = 'system-ui,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif';
+    const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",' + FONT;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    function setFont(weight, size, emoji){ x.font = weight + ' ' + size + 'px ' + (emoji ? EMOJI : FONT); }
+    function roundRect(px, py, w, h, r){
+      const rr = Math.min(r, w / 2, h / 2);
+      x.beginPath(); x.moveTo(px + rr, py); x.arcTo(px + w, py, px + w, py + h, rr);
+      x.arcTo(px + w, py + h, px, py, rr); x.arcTo(px, py, px + w, py, rr); x.closePath();
+    }
+    function wrapText(str, maxW, weight, size){
+      setFont(weight, size, false);
+      const words = String(str || '').split(/\s+/);
+      const lines = []; let line = '';
+      words.forEach(w => {
+        const test = line ? line + ' ' + w : w;
+        if (x.measureText(test).width <= maxW) line = test;
+        else { if (line) lines.push(line); line = w; }
+      });
+      if (line) lines.push(line);
+      return lines.slice(0, 6);
+    }
+    const sky = x.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#050b14'); sky.addColorStop(0.35, '#0a1628');
+    sky.addColorStop(0.7, '#0d2240'); sky.addColorStop(1, '#071526');
+    x.fillStyle = sky; x.fillRect(0, 0, W, H);
+    function glow(gx, gy, r, col){
+      const rg = x.createRadialGradient(gx, gy, 8, gx, gy, r);
+      rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = rg; x.fillRect(0, 0, W, H);
+    }
+    glow(CX, 240, 520, 'rgba(78,205,196,.3)');
+    glow(200, 400, 360, 'rgba(91,168,212,.18)');
+    glow(900, 360, 340, 'rgba(168,85,247,.18)');
+    x.fillStyle = 'rgba(255,255,255,.85)';
+    for (let i = 0; i < 28; i++) {
+      x.globalAlpha = i % 3 === 0 ? 0.85 : 0.4;
+      x.beginPath(); x.arc(60 + (i * 97) % 960, 80 + (i * 53) % 520, i % 4 === 0 ? 2.4 : 1.3, 0, Math.PI * 2); x.fill();
+    }
+    x.globalAlpha = 1;
+    x.fillStyle = '#0a2e52';
+    x.beginPath(); x.ellipse(CX, H + 60, 860, 280, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#7ec4e6';
+    x.beginPath(); x.ellipse(CX, H - 70, 480, 110, 0, 0, Math.PI * 2); x.fill();
+
+    x.textAlign = 'center'; x.textBaseline = 'top';
+    let y = 160;
+    setFont('800', 28, false);
+    x.fillStyle = 'rgba(127,240,221,.9)';
+    x.fillText(String(slide.kicker || 'BANQUISE WRAPPED').toUpperCase(), CX, y);
+    y += 70;
+
+    if (slide.showPeng) {
+      try {
+        const pengImg = await svgToImage(penguinSVG('ice', P && P.gear, 'wrSharePeng'));
+        const pw = 240, ph = Math.round(pw * PG_ASPECT);
+        x.drawImage(pengImg, CX - pw / 2, y, pw, ph);
+        y += ph + 20;
+      } catch (e) {
+        setFont('400', 90, true); x.fillStyle = '#fff'; x.fillText('🐧', CX, y); y += 120;
+      }
+    } else if (slide.photo) {
+      try {
+        const img = await new Promise((res, rej) => {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.onload = () => res(im); im.onerror = rej; im.src = slide.photo;
+        });
+        const size = 420;
+        roundRect(CX - size / 2, y, size, size, 36); x.save(); x.clip();
+        x.drawImage(img, CX - size / 2, y, size, size); x.restore();
+        x.strokeStyle = 'rgba(127,240,221,.45)'; x.lineWidth = 4;
+        roundRect(CX - size / 2, y, size, size, 36); x.stroke();
+        y += size + 36;
+      } catch (e) {
+        setFont('400', 90, true); x.fillStyle = '#fff'; x.fillText('📸', CX, y); y += 120;
+      }
+    } else if (slide.emoji) {
+      setFont('400', 110, true); x.fillStyle = '#fff'; x.fillText(slide.emoji, CX, y); y += 140;
+    }
+
+    if (slide.big != null) {
+      setFont('800', 160, false);
+      x.fillStyle = '#ffffff';
+      x.fillText(String(slide.big), CX, y);
+      y += 170;
+    }
+    if (slide.title) {
+      const lines = wrapText(slide.title, 860, '700', 52);
+      setFont('700', 52, false); x.fillStyle = '#fff';
+      lines.forEach(line => { x.fillText(line, CX, y); y += 62; });
+      y += 12;
+    }
+    if (slide.body) {
+      const lines = wrapText(slide.body, 880, '600', 34);
+      setFont('600', 34, false); x.fillStyle = 'rgba(184,224,247,.95)';
+      lines.forEach(line => { x.fillText(line, CX, y); y += 46; });
+      y += 18;
+    }
+    if (slide.chips && slide.chips.length) {
+      y += 10;
+      const chip = slide.chips.slice(0, 4);
+      chip.forEach((ch, idx) => {
+        const label = (ch.emoji ? ch.emoji + ' ' : '') + ch.label + '  ' + ch.value;
+        setFont('700', 30, true);
+        const tw = x.measureText(label).width;
+        const pw = Math.min(900, tw + 56), ph = 64;
+        const px = CX - pw / 2;
+        x.fillStyle = 'rgba(255,255,255,.08)';
+        roundRect(px, y, pw, ph, 32); x.fill();
+        x.strokeStyle = 'rgba(255,255,255,.2)'; x.lineWidth = 2;
+        roundRect(px, y, pw, ph, 32); x.stroke();
+        x.fillStyle = '#fff'; x.textBaseline = 'middle';
+        x.fillText(label, CX, y + ph / 2);
+        x.textBaseline = 'top';
+        y += ph + 16;
+      });
+    }
+
+    const handle = '@' + ((WRAPPED.data && WRAPPED.data.pseudo) || (P && P.pseudo) || 'banquise');
+    setFont('700', 30, false);
+    x.fillStyle = 'rgba(78,205,196,.95)';
+    x.fillText(handle + ' · Wrapped ' + WRAPPED_YEAR, CX, H - 180);
+    setFont('600', 26, true);
+    x.fillStyle = 'rgba(255,255,255,.45)';
+    x.fillText('My Little Penguin  🐧', CX, H - 120);
+
+    const dataUrl = c.toDataURL('image/png');
+    let blob = null;
+    try { blob = await new Promise(res => c.toBlob(b => res(b || null), 'image/png')); } catch (e) {}
+    return { blob, dataUrl };
+  })();
+}
+
+async function shareWrappedSlide(){
+  if (WRAPPED.sharing) return;
+  const slide = WRAPPED.slides[WRAPPED.idx];
+  if (!slide) return;
+  WRAPPED.sharing = true;
+  toast('Préparation de la story… ✨');
+  try {
+    const card = await buildWrappedShareBlob(slide);
+    const title = slide.shareTitle || 'Banquise Wrapped';
+    const text = slide.shareText || ('Mon Banquise Wrapped ' + WRAPPED_YEAR + ' 🐧');
+    if (card.blob && navigator.canShare) {
+      const file = new File([card.blob], 'banquise-wrapped-' + (slide.id || 'slide') + '.png', { type: 'image/png' });
+      if (navigator.canShare({ files: [file] }) && navigator.share) {
+        try { await navigator.share({ title, text, files: [file] }); WRAPPED.sharing = false; return; }
+        catch (e) { if (e && e.name === 'AbortError') { WRAPPED.sharing = false; return; } }
+      }
+    }
+    if (navigator.share) {
+      try { await navigator.share({ title, text }); WRAPPED.sharing = false; return; }
+      catch (e) { if (e && e.name === 'AbortError') { WRAPPED.sharing = false; return; } }
+    }
+    if (card.dataUrl) {
+      const a = document.createElement('a');
+      a.href = card.dataUrl; a.download = 'banquise-wrapped-' + (slide.id || 'slide') + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('Image enregistrée — à poster en story 🐧');
+    } else toast('Partage indisponible sur cet appareil');
+  } catch (e) {
+    toast('Partage impossible ❄️');
+  }
+  WRAPPED.sharing = false;
+}
+window.shareWrappedSlide = shareWrappedSlide;
+
+function bindWrappedUI(){
+  const btn = document.getElementById('wrapped-btn');
+  if (btn) btn.onclick = () => openWrapped();
+  const close = document.getElementById('wr-close');
+  if (close) close.onclick = () => closeWrapped();
+  const prev = document.getElementById('wr-prev');
+  if (prev) prev.onclick = () => wrappedStep(-1);
+  const next = document.getElementById('wr-next');
+  if (next) next.onclick = () => wrappedStep(1);
+  const share = document.getElementById('wr-share');
+  if (share) share.onclick = () => shareWrappedSlide();
+  const hl = document.getElementById('wr-hit-l');
+  const hr = document.getElementById('wr-hit-r');
+  if (hl) hl.onclick = () => wrappedStep(-1);
+  if (hr) hr.onclick = () => wrappedStep(1);
+  document.addEventListener('keydown', (e) => {
+    const ov = document.getElementById('wrapped-overlay');
+    if (!ov || !ov.classList.contains('open')) return;
+    if (e.key === 'Escape') closeWrapped();
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); wrappedStep(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); wrappedStep(-1); }
+  });
+  if (navigator.serviceWorker) {
+    navigator.serviceWorker.addEventListener('message', (ev) => {
+      const url = ev && ev.data && ev.data.url;
+      if (ev && ev.data && ev.data.type === 'mlp-open' && url && /wrapped=1/i.test(String(url))) {
+        markWrappedPromptSeen();
+        setTimeout(() => { if (canSeeWrapped()) openWrapped(); }, 350);
+      }
+    });
+  }
+}
+
+function markWrappedPromptSeen(){
+  try { localStorage.setItem(WRAPPED_PROMPT_KEY(), '1'); } catch (e) {}
+}
+function wrappedPromptAlreadySeen(){
+  try { return localStorage.getItem(WRAPPED_PROMPT_KEY()) === '1'; } catch (e) { return false; }
+}
+function dismissWrappedPrompt(openIt){
+  markWrappedPromptSeen();
+  const mo = document.getElementById('wrapped-prompt-modal');
+  if (mo) mo.classList.add('hidden');
+  if (openIt) openWrapped();
+}
+window.dismissWrappedPrompt = dismissWrappedPrompt;
+
+function maybeShowWrappedPrompt(){
+  if (!WRAPPED_PUBLIC || !P || !canSeeWrapped()) return;
+  if (wrappedPromptAlreadySeen()) return;
+  const ov = document.getElementById('wrapped-overlay');
+  if (ov && ov.classList.contains('open')) return;
+  const mo = document.getElementById('wrapped-prompt-modal');
+  if (mo) mo.classList.remove('hidden');
+}
+
+function consumeWrappedDeepLink(){
+  try {
+    const q = new URLSearchParams(location.search || '');
+    if (q.get('wrapped') !== '1' && !/#wrapped/i.test(location.hash || '')) return false;
+    const clean = location.pathname + (location.hash && !/#wrapped/i.test(location.hash) ? location.hash : '');
+    history.replaceState({}, '', clean || './');
+    markWrappedPromptSeen();
+    setTimeout(() => { if (canSeeWrapped()) openWrapped(); }, 500);
+    return true;
+  } catch (e) { return false; }
+}
+
+function broadcastWrappedPush(){
+  return broadcastWrappedPushCustom(
+    WRAPPED_PUSH_TITLE,
+    WRAPPED_PUSH_BODY,
+    './?wrapped=1',
+    'wrapped_' + WRAPPED_YEAR
+  );
+}
+
+function fillHornWrappedTemplate(){
+  const ti = document.getElementById('horn-title');
+  const bo = document.getElementById('horn-body');
+  if (ti) ti.value = WRAPPED_HORN_TITLE;
+  if (bo) bo.value = WRAPPED_HORN_BODY;
+  toast('Modèle Wrapped chargé ✨');
+}
+window.fillHornWrappedTemplate = fillHornWrappedTemplate;
+
+async function launchWrappedColony(){
+  if (!isQAdmin() || !SB) return;
+  if (!confirm('Lancer le Wrapped pour toute la colonie ?\n\n1) Corne de brume dans chaque boîte\n2) Push aux abonnés notifs\n\nTu pourras encore souffler une corne à part si besoin.')) return;
+  const title = WRAPPED_HORN_TITLE;
+  const body = WRAPPED_HORN_BODY;
+  const ti = document.getElementById('horn-title');
+  const bo = document.getElementById('horn-body');
+  if (ti) ti.value = title;
+  if (bo) bo.value = body;
+  toast('Lancement Wrapped… 🐧');
+  const { error } = await SB.from('announcements').insert({
+    title,
+    body,
+    author_pseudo: (P && P.pseudo) || ADMIN_PSEUDO
+  });
+  if (error) {
+    const miss = /announcements|schema cache|does not exist/i.test(error.message || '');
+    toast(miss
+      ? 'Table manquante : exécute supabase/announcements.sql dans Supabase'
+      : ('Erreur corne : ' + (error.message || 'inconnue')));
+    return;
+  }
+  try { loadHornSent(); } catch (e) {}
+  try { refreshNotifHist({ force: true }); } catch (e) {}
+  const push = await broadcastWrappedPush();
+  if (push.ok) {
+    const n = push.json && typeof push.json.sent === 'number' ? push.json.sent : null;
+    toast(n != null
+      ? ('Wrapped lancé — corne OK · ' + n + ' push envoyé' + (n > 1 ? 's' : '') + ' ✨')
+      : 'Wrapped lancé — corne OK · push envoyé ✨');
+  } else {
+    toast('Corne OK, mais push en échec (' + (push.error || '?') + '). Redéploie send-push si besoin.');
+  }
+}
+window.launchWrappedColony = launchWrappedColony;
+
 const MILESTONES = [7, 30, 100, 365];
 function msKey(){ return 'mlp_ms_' + (myId() || 'anon'); }
 function resetMilestones(){ try { localStorage.removeItem(msKey()); } catch (e) {} }
@@ -2935,6 +3844,11 @@ function enterApp() {
   const prefetchFriends = () => { try { if (SB && myId()) loadF(); } catch (e) {} };
   if (typeof requestIdleCallback === 'function') requestIdleCallback(prefetchFriends, { timeout: 1800 });
   else setTimeout(prefetchFriends, 700);
+  try {
+    if (!consumeWrappedDeepLink()) {
+      setTimeout(() => { try { maybeShowWrappedPrompt(); } catch (e) {} }, 1200);
+    }
+  } catch (e) {}
 }
 
 function goPage(name) {
@@ -3002,6 +3916,7 @@ function bindAll() {
   document.getElementById('days-in').oninput     = upPrev;
   document.getElementById('kill-btn').onclick    = () => { showKillChoiceStep(); document.getElementById('kill-modal').classList.remove('hidden'); };
   document.getElementById('share-btn').onclick = openSharePreview;
+  try { bindWrappedUI(); } catch (e) {}
   document.getElementById('questions-btn').onclick = openQuestions;
   document.getElementById('repeuple-btn').onclick = openRepeuple;
   document.getElementById('rep-date-in').oninput  = repUpPrev;
@@ -3718,7 +4633,7 @@ async function sendHornAnnouncement(){
   const body = ((document.getElementById('horn-body') || {}).value || '').trim();
   if (title.length < 3) { toast('Il faut un objet (un titre un peu drôle, idéalement)'); return; }
   if (body.length < 10) { toast('Le message est trop court pour une corne de brume'); return; }
-  if (!confirm('Souffler dans la corne ?\nÇa arrive dans la boîte aux lettres de toute la colonie.')) return;
+  if (!confirm('Souffler dans la corne ?\nÇa arrive dans la boîte aux lettres de toute la colonie.\nLes abonnés push recevront aussi une notif si le webhook / broadcast est OK.')) return;
   const { error } = await SB.from('announcements').insert({
     title,
     body,
@@ -3731,11 +4646,55 @@ async function sendHornAnnouncement(){
       : ('Erreur : ' + (error.message || 'inconnue')));
     return;
   }
-  toast('Corne de brume lancée — toute la colonie est prévenue 🐧');
+  // Filet de sécurité : broadcast push même sans webhook announcements configuré.
+  let pushNote = '';
+  try {
+    const isWrappedHorn = /wrapped/i.test(title + ' ' + body) || title === WRAPPED_HORN_TITLE;
+    const push = await broadcastWrappedPushCustom(
+      isWrappedHorn ? WRAPPED_PUSH_TITLE : title,
+      isWrappedHorn ? WRAPPED_PUSH_BODY : body.replace(/\s+/g, ' ').trim().slice(0, 160),
+      isWrappedHorn ? './?wrapped=1' : './',
+      isWrappedHorn ? ('wrapped_' + WRAPPED_YEAR) : ('horn_' + Date.now())
+    );
+    if (push.ok) {
+      const n = push.json && typeof push.json.sent === 'number' ? push.json.sent : null;
+      pushNote = n != null ? (' · ' + n + ' push') : ' · push OK';
+    } else {
+      pushNote = ' · push à vérifier';
+    }
+  } catch (e) {}
+  toast('Corne de brume lancée' + pushNote + ' 🐧');
   loadHornSent();
   try { refreshNotifHist({ force: true }); } catch (e) {}
 }
 window.sendHornAnnouncement = sendHornAnnouncement;
+
+async function broadcastWrappedPushCustom(title, body, url, tag){
+  if (!PUSH_HOOK_SECRET) return { ok: false, error: 'secret manquant' };
+  try {
+    const res = await fetch(SUPABASE_URL + '/functions/v1/send-push', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-webhook-secret': PUSH_HOOK_SECRET
+      },
+      body: JSON.stringify({
+        action: 'broadcast',
+        title: title || WRAPPED_PUSH_TITLE,
+        body: body || WRAPPED_PUSH_BODY,
+        url: url || './?wrapped=1',
+        tag: tag || ('broadcast_' + Date.now())
+      })
+    });
+    const text = await res.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch (e) {}
+    if (!res.ok) return { ok: false, error: text || ('HTTP ' + res.status) };
+    return { ok: true, raw: text, json };
+  } catch (e) {
+    return { ok: false, error: (e && e.message) || 'réseau' };
+  }
+}
 
 async function loadHornSent(){
   const el = document.getElementById('horn-sent-list');
@@ -3833,6 +4792,7 @@ function updateP(){
   document.getElementById('alert-tog').classList.toggle('on',!!P.alert_friends);
   updateNotifPermissionUI();
   refreshQuestionBadge();
+  try { refreshWrappedEntry(); } catch (e) {}
   try { renderGearUI(); } catch (e) {}
 }
 

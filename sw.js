@@ -129,12 +129,15 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const target = (event.notification.data && event.notification.data.url) || './';
-  event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-      for (const c of clients) {
-        if ('focus' in c) return c.focus();
-      }
-      if (self.clients.openWindow) return self.clients.openWindow(target);
-    })
-  );
+  event.waitUntil((async () => {
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of clients) {
+      try {
+        if ('focus' in c) await c.focus();
+        c.postMessage({ type: 'mlp-open', url: target });
+        return;
+      } catch (_) {}
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(target);
+  })());
 });

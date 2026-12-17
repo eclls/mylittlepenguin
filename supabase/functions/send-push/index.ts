@@ -1,7 +1,8 @@
 // Edge Function : envoie une notification Web Push quand un événement survient
-// (nouveau message, cadeau, kill d'un ami, demande d'ami).
+// (nouveau message, cadeau, kill d'un ami, demande d'ami, corne / broadcast Wrapped).
 //
-// Déclenchée par un Database Webhook Supabase (INSERT sur `messages` / `friendships`).
+// Déclenchée par un Database Webhook Supabase (INSERT sur `messages` / `friendships`),
+// ou manuellement avec { action: "broadcast", title, body, url, tag } + header x-webhook-secret.
 //
 // Variables d'environnement (secrets) à définir :
 //   VAPID_PUBLIC_KEY   — clé publique VAPID
@@ -29,8 +30,63 @@ webpush.setVapidDetails(
 
 const WEBHOOK_SECRET = Deno.env.get("WEBHOOK_SECRET") || "";
 
+type PushPayload = {
+  title: string;
+  body: string;
+  url: string;
+  tag: string;
+};
+
+async function sendToSubs(subs: any[], notif: PushPayload) {
+  const payload = JSON.stringify({
+    title: notif.title,
+    body: notif.body,
+    url: notif.url,
+    tag: notif.tag,
+    icon: "./icons/app-icon.png",
+    badge: "./icons/app-icon.png",
+  });
+
+  let sent = 0;
+  let cleaned = 0;
+  await Promise.all(subs.map(async (s: any) => {
+    const subscription = {
+      endpoint: s.endpoint,
+      keys: { p256dh: s.p256dh, auth: s.auth },
+    };
+    try {
+      await webpush.sendNotification(subscription, payload);
+      sent++;
+    } catch (err: any) {
+      if (err?.statusCode === 404 || err?.statusCode === 410) {
+        await supabase.from("push_subscriptions").delete().eq("endpoint", s.endpoint);
+        cleaned++;
+      }
+    }
+  }));
+  return { sent, cleaned, total: subs.length };
+}
+
+async function loadAllSubscriptions() {
+  const pageSize = 1000;
+  let from = 0;
+  const all: any[] = [];
+  while (true) {
+    const { data, error } = await supabase
+      .from("push_subscriptions")
+      .select("endpoint,p256dh,auth")
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    const rows = data || [];
+    all.push(...rows);
+    if (rows.length < pageSize) break;
+    from += pageSize;
+  }
+  return all;
+}
+
 Deno.serve(async (req) => {
-  // Sécurité optionnelle : vérifie un secret partagé passé par le webhook.
+  // Sécurité optionnelle : vérifie un secret partagé passé par le webhook / l'admin.
   if (WEBHOOK_SECRET) {
     const provided = req.headers.get("x-webhook-secret");
     if (provided !== WEBHOOK_SECRET) {
@@ -43,6 +99,31 @@ Deno.serve(async (req) => {
     payload = await req.json();
   } catch (_) {
     return new Response("bad json", { status: 200 });
+  }
+
+  // Broadcast manuel (Wrapped, corne, etc.)
+  if (payload.action === "broadcast") {
+    try {
+      const title = String(payload.title || "My Little Penguin 🐧").slice(0, 80);
+      const body = String(payload.body || "").slice(0, 180);
+      const url = String(payload.url || "./");
+      const tag = String(payload.tag || ("broadcast_" + Date.now()));
+      if (!body) return new Response("missing body", { status: 200 });
+
+      const subs = await loadAllSubscriptions();
+      if (!subs.length) return new Response(JSON.stringify({ ok: true, sent: 0 }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+
+      const result = await sendToSubs(subs, { title, body, url, tag });
+      return new Response(JSON.stringify({ ok: true, ...result }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    } catch (e) {
+      return new Response("error: " + (e as Error).message, { status: 200 });
+    }
   }
 
   // Un Database Webhook envoie { type, table, record, old_record, schema }
@@ -95,29 +176,12 @@ Deno.serve(async (req) => {
       return new Response("no subscriptions", { status: 200 });
     }
 
-    const notif = JSON.stringify({
+    await sendToSubs(subs, {
       title,
       body,
       url,
       tag: table + "_" + (record.id ?? ""),
-      icon: "./icons/app-icon.png",
-      badge: "./icons/app-icon.png",
     });
-
-    await Promise.all(subs.map(async (s: any) => {
-      const subscription = {
-        endpoint: s.endpoint,
-        keys: { p256dh: s.p256dh, auth: s.auth },
-      };
-      try {
-        await webpush.sendNotification(subscription, notif);
-      } catch (err: any) {
-        // 404 / 410 → abonnement expiré : on le nettoie.
-        if (err?.statusCode === 404 || err?.statusCode === 410) {
-          await supabase.from("push_subscriptions").delete().eq("endpoint", s.endpoint);
-        }
-      }
-    }));
 
     return new Response("ok", { status: 200 });
   } catch (e) {
